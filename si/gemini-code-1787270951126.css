@@ -1,0 +1,190 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL (Herencia)
+   ========================================================================== */
+:root {
+    --primary-color: #1e3a8a;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #334155;
+    --border-color: #cbd5e1;
+    --valid-color: #16a34a;
+    --invalid-color: #dc2626;
+    --font-main: system-ui, -apple-system, sans-serif;
+    --radius-sm: 6px;
+    --radius-lg: 12px;
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset básico utilizando el modelo de caja */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA Y MAQUETACIÓN (Shorthands y Modelo de Caja)
+   ========================================================================== */
+.main-header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.content-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Componente Card genérico */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 24px; /* Shorthand */
+    flex: 1 1 450px;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+/* Elementos en bloque e imagen en línea/bloque */
+.promo-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* ==========================================================================
+   3. ESTILOS DEL FORMULARIO Y VALIDACIÓN NATIVA
+   ========================================================================== */
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+/* Elementos en bloque vs en línea */
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px; /* Shorthand */
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+/* Validaciones nativas usando Pseudo-clases y especificidad */
+.form-group input:not(:placeholder-shown):valid,
+.form-group select:valid {
+    border-color: var(--valid-color);
+    background-color: rgba(22, 163, 74, 0.02);
+}
+
+.form-group input:not(:placeholder-shown):invalid {
+    border-color: var(--invalid-color);
+    background-color: rgba(220, 38, 38, 0.02);
+}
+
+/* Botón con pseudo-clases stateful */
+.btn-submit {
+    width: 100%;
+    padding: 12px 20px; /* Shorthand */
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   4. ESTILOS DE LA TABLA
+   ========================================================================== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.data-table th, 
+.data-table td {
+    padding: 12px 14px; /* Shorthand */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Filas alternas mediante pseudo-clases avanzadas */
+.data-table tbody tr:nth-child(even) {
+    background-color: rgba(241, 245, 249, 0.6);
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(30, 58, 138, 0.05);
+}
+
+/* Especificidad para la columna ID */
+.data-table td:first-child {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   5. FOOTER
+   ========================================================================== */
+.main-footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: #64748b;
+}

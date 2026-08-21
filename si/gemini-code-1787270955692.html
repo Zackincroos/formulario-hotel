@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Habitación - Hotel Grand Horizon</title>
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Hotel Grand Horizon</h1>
+        <p>Gestión y Reserva de Habitaciones</p>
+    </header>
+
+    <main class="content-container">
+
+        <!-- Sección del Formulario -->
+        <section class="card form-section">
+            <div class="card-header">
+                <!-- Imagen promocional que complementa el diseño -->
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" 
+                     alt="Suite de lujo en Hotel Grand Horizon" 
+                     class="promo-img">
+                <h2>Formulario de Reserva</h2>
+            </div>
+
+            <!-- Formulario con validación nativa -->
+            <form action="#" method="POST" class="booking-form">
+                
+                <!-- Input 1: Texto (Nombre) -->
+                <div class="form-group">
+                    <label for="guest-name">Nombre Completo:</label>
+                    <input type="text" id="guest-name" name="guest_name" required placeholder="Ej. Ana Martínez" pattern="[A-Za-zÁéíóúÁÉÍÓÚñÑ ]{3,50}">
+                    <span class="validation-icon"></span>
+                </div>
+
+                <!-- Input 2: Email -->
+                <div class="form-group">
+                    <label for="guest-email">Correo Electrónico:</label>
+                    <input type="email" id="guest-email" name="guest_email" required placeholder="correo@ejemplo.com">
+                    <span class="validation-icon"></span>
+                </div>
+
+                <!-- Input 3: Date -->
+                <div class="form-group">
+                    <label for="check-in">Fecha de Entrada:</label>
+                    <input type="date" id="check-in" name="check_in" required>
+                    <span class="validation-icon"></span>
+                </div>
+
+                <!-- Input 4: Select/Option -->
+                <div class="form-group">
+                    <label for="room-type">Tipo de Habitación:</label>
+                    <select id="room-type" name="room_type" required>
+                        <option value="" disabled selected>Seleccione una opción</option>
+                        <option value="Individual">Individual</option>
+                        <option value="Doble">Doble</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                    <span class="validation-icon"></span>
+                </div>
+
+                <!-- Input 5: Number -->
+                <div class="form-group">
+                    <label for="guests-count">Número de Huéspedes:</label>
+                    <input type="number" id="guests-count" name="guests_count" min="1" max="5" required placeholder="1-5">
+                    <span class="validation-icon"></span>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirmar Reserva</button>
+            </form>
+        </section>
+
+        <!-- Sección de la Tabla -->
+        <section class="card table-section">
+            <h2>Registros de Reservas Recientes</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Huésped</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Fecha Entrada</th>
+                            <th scope="col">Habitación</th>
+                            <th scope="col">Personas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#101</td>
+                            <td>Carlos Mendoza</td>
+                            <td>carlos@example.com</td>
+                            <td>2026-09-01</td>
+                            <td>Suite</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>#102</td>
+                            <td>María Delgado</td>
+                            <td>maria@example.com</td>
+                            <td>2026-09-03</td>
+                            <td>Doble</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>#103</td>
+                            <td>Javier Gómez</td>
+                            <td>javier@example.com</td>
+                            <td>2026-09-05</td>
+                            <td>Individual</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>#104</td>
+                            <td>Lucía Fernández</td>
+                            <td>lucia@example.com</td>
+                            <td>2026-09-10</td>
+                            <td>Suite</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>#105</td>
+                            <td>Roberto Silva</td>
+                            <td>roberto@example.com</td>
+                            <td>2026-09-12</td>
+                            <td>Doble</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Hotel Grand Horizon. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
